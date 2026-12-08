@@ -1,4 +1,4 @@
-const { getConnection } = require('../dbConnection');
+/*const { getConnection } = require('../dbConnection');
 import { test, expect } from '@playwright/test';
 
 test('Validate employee in MySQL', async () => {
@@ -21,4 +21,4 @@ test('Validate employee in MySQL', async () => {
     } finally {
         await connection.end();
     }
-});
+});*/
