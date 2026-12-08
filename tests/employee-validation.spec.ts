@@ -8,7 +8,7 @@ test('Verify employee data from UI, API and MySQL', async ({ page }) => {
 const empId = Math.floor(100000 + Math.random() * 900000);
 
 const employeeName = 'John Smith';
-const employeeSalary = 45000;
+const employeeSalary = 45000.92;
 
 const department = 'Testing';
 
