@@ -1,4 +1,4 @@
-/*const { getConnection } = require('../dbConnection');
+const { getConnection } = require('../dbConnection');
 import { test, expect } from '@playwright/test';
 
 test('Validate employee in MySQL', async () => {
@@ -6,9 +6,9 @@ test('Validate employee in MySQL', async () => {
     try {
       console.log('Before SQL execution');
         const [rows] = await connection.query(
-            //'SELECT * FROM employee WHERE emp_id = ?',
-            //[2]
-            'select * from employee'
+            'SELECT * FROM employee WHERE emp_id = ?',
+            [2]
+            //'select * from employee'
         );
         console.log("SQL query executed sucessfully");
         console.log(rows);
@@ -21,4 +21,4 @@ test('Validate employee in MySQL', async () => {
     } finally {
         await connection.end();
     }
-});*/
+});
