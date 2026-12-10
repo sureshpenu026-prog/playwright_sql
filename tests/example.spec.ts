@@ -7,7 +7,7 @@ test('Validate employee in MySQL', async () => {
       console.log('Before SQL execution');
         const [rows] = await connection.query(
             'SELECT * FROM employee WHERE emp_id = ?',
-            [2]
+            [1]
             //'select * from employee'
         );
         console.log("SQL query executed sucessfully");
