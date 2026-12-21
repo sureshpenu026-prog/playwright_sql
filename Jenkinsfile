@@ -1,5 +1,11 @@
 pipeline {
     agent any
+    environment {
+  // C:\Users\sures\AppData\Local\Programs\DockerDesktop\resources\bin\docker
+      //PATH = "C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
+
+PATH = "C:\Users\sures\AppData\Local\Programs\DockerDesktop\resources\bin\docker:${env.PATH}"
+}
     stages {
         stage('Checkout Code') {
             steps {
@@ -27,7 +33,7 @@ pipeline {
                         returnStatus: true,
                         script: 'docker cp playwright-test-run:/app/test-results test-results'
                     )
-                    bat 'docker rm -f playwright-test-run'
+                 //   bat 'docker rm -f playwright-test-run'
                     if (testStatus != 0) {
                         error('Playwright tests failed inside Docker')
                     }
