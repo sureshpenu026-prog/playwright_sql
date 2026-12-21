@@ -1,11 +1,6 @@
 pipeline {
     agent any
-    //environment {
-  // C:\Users\sures\AppData\Local\Programs\DockerDesktop\resources\bin\docker
-      //PATH = "C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
-
-//PATH = "C:\\Users\\sures\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker;${env.PATH}"
-//}
+   
     stages {
         stage('Checkout Code') {
             steps {
