@@ -4,7 +4,7 @@ pipeline {
   // C:\Users\sures\AppData\Local\Programs\DockerDesktop\resources\bin\docker
       //PATH = "C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
 
-PATH = "C:\\Users\\sures\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\;${env.PATH}"
+PATH = "C:\\Users\\sures\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin"
 }
     stages {
         stage('Checkout Code') {
