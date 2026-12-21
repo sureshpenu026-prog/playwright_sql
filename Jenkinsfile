@@ -1,6 +1,11 @@
 pipeline {
     agent any
-   
+    environment {
+  // C:\Users\sures\AppData\Local\Programs\DockerDesktop\resources\bin\docker
+      //PATH = "C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
+
+PATH = "C:\\Users\\sures\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}"
+}
     stages {
         stage('Checkout Code') {
             steps {
@@ -9,7 +14,7 @@ pipeline {
         }
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t playwright-ts-tests3 .'
+                bat 'docker build -t playwright-ts-tests4 .'
             }
         }
         stage('Run Playwright in Docker') {
@@ -17,7 +22,7 @@ pipeline {
                 script {
                     def testStatus = bat(
                         returnStatus: true,
-                        script: 'docker run --name playwright-test-run playwright-ts-tests3'
+                        script: 'docker run --name playwright-test-run playwright-ts-tests4'
                     )
                     // Copy reports even when tests fail
                     bat(
