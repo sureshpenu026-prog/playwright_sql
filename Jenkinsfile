@@ -14,7 +14,7 @@ pipeline {
         }
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t playwright-ts-tests2 .'
+                bat 'docker build -t playwright-ts-tests3 .'
             }
         }
         stage('Run Playwright in Docker') {
@@ -22,7 +22,7 @@ pipeline {
                 script {
                     def testStatus = bat(
                         returnStatus: true,
-                        script: 'docker run --name playwright-test-run playwright-ts-tests2'
+                        script: 'docker run --name playwright-test-run playwright-ts-tests3'
                     )
                     // Copy reports even when tests fail
                     bat(
