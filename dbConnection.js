@@ -3,8 +3,8 @@ const mysql = require('mysql2/promise');
 async function getConnection() {
     try {
         const connection = await mysql.createConnection({
-            host: 'localhost',
-            //host: 'host.docker.internal',
+            //host: 'localhost',
+            host: 'host.docker.internal',
             user: 'root',
             password: 'Playwright@1226d',
             database: 'practicedb'

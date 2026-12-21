@@ -13,8 +13,8 @@ const employeeSalary = 45000;
 const department = 'Testing';
 
 // STEP 1: Open employee registration UI
-await page.goto('http://localhost:3000/')
-//await page.goto('http://host.docker.internal:3000/');
+//await page.goto('http://localhost:3000/')
+await page.goto('http://host.docker.internal:3000/');
 
 // STEP 2: Enter employee details
 await page.locator('#empId').fill(String(empId));
