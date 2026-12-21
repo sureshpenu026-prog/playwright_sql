@@ -14,7 +14,7 @@ PATH = "C:\\Users\\sures\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bi
         }
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t playwright-ts-tests1 .'
+                bat 'docker build -t playwright-ts-tests2 .'
             }
         }
         stage('Run Playwright in Docker') {
@@ -22,7 +22,7 @@ PATH = "C:\\Users\\sures\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bi
                 script {
                     def testStatus = bat(
                         returnStatus: true,
-                        script: 'docker run --name playwright-test-run playwright-ts-tests1'
+                        script: 'docker run --name playwright-test-run playwright-ts-tests2'
                     )
                     // Copy reports even when tests fail
                     bat(
