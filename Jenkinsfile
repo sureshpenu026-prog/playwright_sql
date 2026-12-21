@@ -1,41 +1,54 @@
 pipeline {
-agent any
-stages {
-stage('Checkout Code') {
-steps {
-echo 'Fetching code from GitHub'
-checkout scm
+    agent any
+    stages {
+        stage('Checkout Code') {
+            steps {
+                checkout scm
+            }
+        }
+        stage('Build Docker Image') {
+            steps {
+                bat 'docker build -t playwright-ts-tests .'
+            }
+        }
+        stage('Run Playwright in Docker') {
+            steps {
+                script {
+                    def testStatus = bat(
+                        returnStatus: true,
+                        script: 'docker run --name playwright-test-run playwright-ts-tests'
+                    )
+                    // Copy reports even when tests fail
+                    bat(
+                        returnStatus: true,
+                        script: 'docker cp playwright-test-run:/app/playwright-report playwright-report'
+                    )
+                    bat(
+                        returnStatus: true,
+                        script: 'docker cp playwright-test-run:/app/test-results test-results'
+                    )
+                    bat 'docker rm -f playwright-test-run'
+                    if (testStatus != 0) {
+                        error('Playwright tests failed inside Docker')
+                    }
+                }
+            }
+        }
+    }
+    post {
+        always {
+            archiveArtifacts(
+                artifacts: 'playwright-report/**,test-results/**',
+                allowEmptyArchive: true
+            )
+            publishHTML(target: [
+                reportName: 'Playwright HTML Report',
+                reportDir: 'playwright-report',
+                reportFiles: 'index.html',
+                keepAll: true,
+                alwaysLinkToLastBuild: true,
+                allowMissing: true
+            ])
+        }
+    }
 }
-}
-stage('Install Dependencies') {
-steps {
-bat 'npm ci'
-}
-}
-stage('Install Playwright Browsers') {
-steps {
-bat 'npx playwright install chromium'
-}
-}
-stage('Execute Playwright Tests') {
-steps {
-bat 'npx playwright test'
-}
-}
-}
-post {
-always {
-archiveArtifacts artifacts:
-'playwright-report/**, test-results/**',
-allowEmptyArchive: true
-echo 'Playwright execution completed'
-}
-success {
-echo 'All tests passed!'
-}
-failure {
-echo 'Some tests failed. Check the execution logs.'
-}
-}
-}
-
